@@ -113,8 +113,21 @@ const experiences = [
     points: [
       "Engaging with clients to understand their website needs and proposing tailored solutions.",
       "Acted as a bridge between clients and developers to ensure smooth communication and project delivery. ",
-      "Guided developers with requirements and feedback to align technical work with client expectations..",
+      "Guided developers with requirements and feedback to align technical work with client expectations.",
       "Managed CRM entries, follow-ups, and campaign responses, improving product–market fit through client insights. ",
+    ],
+  },
+  {
+    title: "Web App Developer - Intern",
+    company_name: "Brain Quest Consultance and Training",
+    icon: "https://media.licdn.com/dms/image/v2/D560BAQEpmxCsYPlpuA/company-logo_200_200/company-logo_200_200/0/1736777233882/brainquest_logo?e=2147483647&v=beta&t=hwxG5ewphL8e0jTgpdeYHADASUWuincUPxwN0Uc6Q2s",
+    iconBg: "#383E76",
+    date: "Sep 2025 - Present",
+    points: [
+      "Developed and maintained responsive WordPress applications, including custom themes, plugins, and client-specific feature enhancements.",
+      "Built full-stack MERN stack web applications with scalable architecture, clean code practices, and modern UI/UX principles.",
+      "Collaborated with cross-functional teams to gather requirements, plan features, and deliver high-quality web solutions within deadlines.",
+      "Integrated third-party APIs, implemented secure authentication, and deployed applications to cloud platforms.",
     ],
   },
 ];
