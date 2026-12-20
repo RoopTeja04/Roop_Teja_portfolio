@@ -9,10 +9,12 @@ import {
   css,
   reactjs,
   git,
+  github,
   carrent,
   jobit,
   tripguide,
   tailwind,
+  aws,
   bankera,
   Weather_API,
   RBAC_UI,
@@ -74,7 +76,7 @@ const technologies = [
   },
   {
     name: "AWS",
-    icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Amazon_Web_Services_Logo.svg/2560px-Amazon_Web_Services_Logo.svg.png",
+    icon: aws,
   },
   {
     name: "git",
@@ -82,7 +84,7 @@ const technologies = [
   },
   {
     name: "github",
-    icon: "https://cdn-icons-png.flaticon.com/512/25/25231.png",
+    icon: github,
   },
   {
     name: "Tailwind CSS",

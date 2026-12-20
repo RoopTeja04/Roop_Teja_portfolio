@@ -11,7 +11,17 @@ const Tech = () => {
         {
           technologies.map((technology) => (
             <div className="w-28 h-28" key={technology.name}>
-              <BallCanvas icon={technology.icon} />
+              {technology.name === "AWS" ? (
+                <div className="flex h-full w-full items-center justify-center rounded-full bg-[#fff8eb]">
+                  <img
+                    src={technology.icon}
+                    alt="AWS"
+                    className="h-20 w-20 object-contain"
+                  />
+                </div>
+              ) : (
+                <BallCanvas icon={technology.icon} />
+              )}
             </div>
           ))
         }
