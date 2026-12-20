@@ -12,6 +12,7 @@ import html from "./tech/html.png";
 import javascript from "./tech/javascript.png";
 import reactjs from "./tech/reactjs.png";
 import tailwind from "./tech/tailwind.png";
+import aws from "./tech/aws.svg";
 import carrent from "./Shopping_Cart.png";
 import jobit from "./OTT_player.png";
 import tripguide from "./Netfilx_Clone.png";
@@ -37,6 +38,7 @@ export {
   javascript,
   reactjs,
   tailwind,
+  aws,
   carrent,
   jobit,
   tripguide,

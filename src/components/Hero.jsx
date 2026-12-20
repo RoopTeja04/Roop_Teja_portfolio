@@ -19,7 +19,7 @@ const Hero = () => {
         </div>
 
         <motion.div
-          className="absolute top-32 -right-[9.4%]"
+          className="absolute right-0 top-32 hidden xl:block"
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, ease: "easeOut" }}
@@ -27,11 +27,7 @@ const Hero = () => {
           <motion.img
             src="https://www.practicalecommerce.com/wp-content/uploads/images/imports/cane-river-responsive.png"
             alt="Responsive design preview"
-            className="h-[60vh] w-auto 
-               sm:h-[50vh] sm:right-0 
-               md:h-[60vh] 
-               lg:h-[70vh] 
-               max-w-full object-contain"
+            className="h-[60vh] w-auto max-w-[28vw] object-contain"
             animate={{ y: [0, -10, 0] }}
             transition={{ repeat: Infinity, duration: 3 }}
           />
