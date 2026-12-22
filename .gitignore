@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Design reference (kept locally, not committed)
+src/Roop Teja portfolio (1).html
+
+# Firebase CLI cache
+.firebase/

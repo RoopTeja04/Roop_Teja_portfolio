@@ -1,57 +1,27 @@
-import React from 'react';
-import { Tilt }  from 'react-tilt';
-import { motion } from 'framer-motion';
-import { styles } from '../styles';
-import { services } from '../constants';
-import { fadeIn, textVariant } from '../utils/motion';
-import { SectionWrapper } from '../hoc';
+import { Fragment } from 'react';
+import { WHAT } from '../constants';
 
+const INTRO = "I'm a full stack developer building web applications with React.js, Node.js, Express.js, MongoDB and WordPress. I translate client requirements into application features, build RESTful APIs, and secure them with authentication and role-based authorization.";
 
-const ServiceCard = ({index, title, icon}) => {
-  return(
-    <Tilt className="xs: w-[250px]">
-      <motion.div
-        variants={fadeIn("right", "spring", 0.5 * index)}
-        className='w-full green-pink-gradient p-[1px] rounded-[20px] shadow-card'
-      >
-        <div
-          options={{
-            max:45, scale:1, speed:450
-          }}
-          className='bg-tertiary rounded-[20px] py-5 px-12 min-h-[280px] flex justify-evenly items-center flex-col'
-        >
-          <img src={icon} alt={title} className='w-16 h-16 object-contain' />
-          <h3 className='text-white text-[20px] font-bold text-center'>{title}</h3>
-        </div>
-      </motion.div>
-    </Tilt>
-  )
-}
-
-const About = () => {
-  return (
-    <>
-      <motion.div variants={textVariant()}>
-        <h2 className={styles.sectionHeadText}>Overview</h2>
-      </motion.div>
-      <motion.p
-        variants={fadeIn("", "", 0.1, 1)}
-        className='mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]'
-      >
-        I am a passionate Full Stack Developer (MERN) with strong skills in HTML, CSS, JavaScript, React.js, Node.js, Express, and MongoDB. 
-        I enjoy building responsive, user-friendly, and scalable applications that solve real-world problems. 
-        A quick learner and team player, I’m always eager to take on new challenges and create impactful solutions.
-      </motion.p>
-
-      <div className='mt-20 flex flex-wrap gap-10'>
-        {
-          services.map((service, index) => (
-            <ServiceCard key={service.title} index={index} {...service} />
-          ))
-        }
+const About = () => (
+  <section className="section" id="about">
+    <div className="wrap about">
+      <div className="sticky"><h2 className="title">Overview</h2></div>
+      <div>
+        <p className="reveal" id="reveal">
+          {INTRO.split(' ').map((word, i) => (
+            <Fragment key={i}>{i > 0 && ' '}<span className="w">{word}</span></Fragment>
+          ))}
+        </p>
+        <p className="about-more">I&apos;ve also worked on a RAG based AI application and an n8n workflow automation app, and I&apos;m comfortable with CI/CD workflows in GitHub Actions and cloud infrastructure fundamentals on AWS.</p>
+        <ul className="roles">
+          {WHAT.map((w) => (
+            <li key={w.t} style={{ '--rc': `var(${w.c})` }}><strong>{w.t}</strong><span>{w.d}</span></li>
+          ))}
+        </ul>
       </div>
-    </>
-  )
-}
+    </div>
+  </section>
+);
 
-export default SectionWrapper (About, "about");
+export default About;

@@ -1,53 +1,61 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { styles } from '../styles';
+import { useEffect, useRef } from 'react';
 
-const Hero = () => {
+const NAME = ['Roop', 'Teja'];
+
+const Hero = ({ look }) => {
+  const heroRef = useRef(null);
+  const canvasRef = useRef(null);
+  const waveRef = useRef(null);
+
+  // The WebGL wave field. three.js is loaded on demand so the page text shows first.
+  useEffect(() => {
+    let cancelled = false;
+    const canvas = canvasRef.current;
+    import('../effects/waveField')
+      .then(({ createWaveField }) => {
+        if (!cancelled) waveRef.current = createWaveField(canvas, heroRef.current);
+      })
+      .catch(() => { canvas.hidden = true; });
+    return () => {
+      cancelled = true;
+      waveRef.current?.destroy();
+      waveRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => { waveRef.current?.apply(); }, [look]);
+
+  let n = 0;
   return (
-    <section className='relative w-full h-screen mx-auto'>
-      <div className={`${styles.paddingX} absolute inset-0 top-[120px] max-w-7xl mx-auto flex flex-row items-start gap-5`}>
-        <div className='flex flex-col justify-center items-center mt-5'>
-          <div className='w-5 h-5 rounded-full bg-[#915eff]' />
-          <div className='w-1 sm:h-80 h-40 violet-gradient' />
-        </div>
-
-        <div>
-          <h1 className={`${styles.heroHeadText} text-white`}>Hi, I'm <span className='text-[#915eff]'>Roop Teja</span></h1>
-          <p className={`${styles.heroSubText} mt-2 text-white-100`}>
-            I Build Scalable Web Applications, <br className='sm:block hidden' /> Delivering Solutions That Drive Results.
-          </p>
-        </div>
-
-        <motion.div
-          className="absolute right-0 top-32 hidden xl:block"
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, ease: "easeOut" }}
-        >
-          <motion.img
-            src="https://www.practicalecommerce.com/wp-content/uploads/images/imports/cane-river-responsive.png"
-            alt="Responsive design preview"
-            className="h-[60vh] w-auto max-w-[28vw] object-contain"
-            animate={{ y: [0, -10, 0] }}
-            transition={{ repeat: Infinity, duration: 3 }}
-          />
-        </motion.div>
-
-      </div>
-
-
-      <div className='absolute xs:bottom-10 bottom-32 w-full flex justify-center item-center'>
-        <a href='#about'>
-          <div className='w-[35px] h-[54px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2'>
-            <motion.div animate={{ y: [0, 24, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity, repeatType: 'loop' }}
-              className="w-3 h-3 rounded-full bg-secondary mb-1"
-            />
+    <section className="hero" id="hero" ref={heroRef}>
+      <canvas id="gl" ref={canvasRef} aria-hidden="true" />
+      <div className="wrap">
+        <p className="now"><i aria-hidden="true" />Junior Full Stack Developer at Brain Quest Consultancy and Training</p>
+        <h1 className="name" id="name" aria-label="Roop Teja">
+          {NAME.map((line) => (
+            <span className="line" key={line}>
+              {[...line].map((ch, i) => (
+                <span className="ch" key={i} aria-hidden="true" style={{ '--d': 120 + n++ * 70 }}>{ch}</span>
+              ))}
+            </span>
+          ))}
+        </h1>
+        <div className="hero-foot">
+          <div>
+            <p className="role-line">Full stack developer</p>
+            <p className="tagline">I turn client requirements into React.js, Node.js and MongoDB applications, from RESTful APIs and role-based access to CI/CD pipelines.</p>
           </div>
-        </a>
+          <div>
+            <div className="actions">
+              <a className="btn primary magnetic" href="#projects">See my projects</a>
+              <a className="btn magnetic" href="#contact">Contact me</a>
+            </div>
+          </div>
+        </div>
+        <a className="scroll-cue" href="#about"><i aria-hidden="true" />Scroll down</a>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default Hero
+export default Hero;

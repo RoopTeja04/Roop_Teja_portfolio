@@ -1,61 +1,29 @@
-import { VerticalTimeline, VerticalTimelineElement } from "react-vertical-timeline-component";
-import { color, motion } from "framer-motion";
-import 'react-vertical-timeline-component/style.min.css';
-import { styles } from "../styles";
-import { experiences } from "../constants";
-import { SectionWrapper } from "../hoc";
-import { textVariant } from "../utils/motion";
+import { EXPERIENCE } from '../constants';
 
-const ExperienceCard = ({ experience }) => (
-    <VerticalTimelineElement
-      contentStyle={{background: '#1d1836', color: '#fff'}}
-      contentArrowStyle={{borderRight: '7px solid #232631'}}
-      date={experience.date}
-      iconStyle={{background: experience.iconBg}}
-      icon ={
-        <div className="flex justify-center items-center w-full h-full">
-          <img src={experience.icon} alt={experience.company_name} className="w-[60%] h-[60%] object-contain" />
-        </div>
-      }
-      >
-      <div>
-        <h3 className="text-white text-[24px] font-bold">{experience.title}</h3>
-        <p className="text-secondary text-[16px] font-semibold" style={{margin: 0}}>{experience.company_name}</p>
-      </div>
-
-      <ul className="mt-5 list-disc ml-5 space-y-2">
-        {experience.points.map((point, index) => (
-          <li
-            key={index}
-            className="text-white-100 text-14px pl-1 tracking-wider"
-          >
-            {point}
-          </li>
+const Experience = () => (
+  <section className="section" id="experience">
+    <div className="wrap">
+      <h2 className="title">Work experience</h2>
+      <div className="timeline" id="timeline">
+        <div className="rail" aria-hidden="true"><i /></div>
+        {EXPERIENCE.map((j) => (
+          <article className="job" key={j.title}>
+            <div className="jobcard">
+              <div className="jobhead">
+                <div className="badge" style={{ '--c': j.c }}>{j.badge}</div>
+                <div className="jobtitle"><h3>{j.title}</h3><p className="org">{j.org}</p></div>
+                <div className="meta">
+                  <span className={`when${j.now ? ' now-chip' : ''}`}>{j.when}</span>
+                  {j.where && <span className="when">{j.where}</span>}
+                </div>
+              </div>
+              <ul className="points">{j.points.map((p) => <li key={p}>{p}</li>)}</ul>
+            </div>
+          </article>
         ))}
-      </ul>
-    </VerticalTimelineElement>
+      </div>
+    </div>
+  </section>
 );
 
-
-const Experience = () => {
-  return (
-    <>
-      <motion.div variants={textVariant()}>
-        <p className={styles.sectionSubText}>What I have Done</p>
-        <h2 className={styles.sectionHeadText}>Work Experience</h2>
-      </motion.div>
-
-      <div className="mt-20 flex flex-col">
-        <VerticalTimeline>
-          { 
-            experiences.map((experience, index) => (
-              <ExperienceCard key={index} experience={experience}/>
-            )
-          )}
-        </VerticalTimeline>
-      </div>
-    </>
-  )
-}
-
-export default SectionWrapper (Experience, "work");
+export default Experience;
