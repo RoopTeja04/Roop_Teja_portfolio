@@ -1,69 +1,66 @@
-import React from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from 'react';
+import { PROFILE } from '../constants';
 
-import { styles } from "../styles";
-import { EarthCanvas } from "./canvas";
-import { SectionWrapper } from "../hoc";
-import { slideIn } from "../utils/motion";
-
-// Import your icons here
-import { FaLinkedin, FaGithub, FaEnvelope } from 'react-icons/fa';
+const EMAIL = 'roopteja112@gmail.com';
 
 const Contact = () => {
+  const [copied, setCopied] = useState(false);
+  const [message, setMessage] = useState('');
+  const mailRef = useRef(null);
+  const buttonRef = useRef(null);
+  const resetTimer = useRef(0);
+
+  useEffect(() => () => clearTimeout(resetTimer.current), []);
+
+  const done = () => {
+    setCopied(true);
+    setMessage('Email copied to your clipboard.');
+    clearTimeout(resetTimer.current);
+    resetTimer.current = setTimeout(() => { setCopied(false); setMessage(''); }, 2500);
+  };
+
+  // Older method, for browsers or embedded views where the Clipboard API is blocked
+  const legacyCopy = () => {
+    const box = document.createElement('textarea');
+    box.value = EMAIL;
+    box.setAttribute('readonly', '');
+    box.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(box);
+    box.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { /* blocked */ }
+    box.remove();
+    buttonRef.current.focus({ preventScroll: true });
+    if (ok) return done();
+    const range = document.createRange();
+    range.selectNodeContents(mailRef.current);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    setMessage('Email selected. Press Ctrl+C to copy it.');
+  };
+
+  const copy = () => {
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(EMAIL).then(done, legacyCopy);
+    else legacyCopy();
+  };
+
   return (
-    <div className={`xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden`}>
-      <motion.div
-        variants={slideIn("left", "tween", 0.2, 1)}
-        className='flex-[0.75] bg-black-100 p-8 rounded-2xl shadow-lg'
-      >
-        <p className={styles.sectionSubText}>Get in touch</p>
-        <h3 className={styles.sectionHeadText}>Contact</h3>
-
-        <div className="mt-8 flex flex-col gap-4">
-          <div className="flex items-center space-x-2">
-            <FaEnvelope className="text-lg text-gray-400" />
-            <a 
-              href="mailto:roopteja112@gmail.com" 
-              className="text-gray-200 hover:text-blue-500 transition duration-300"
-              target="_blank" 
-              rel="noopener noreferrer"
-            >
-              roopteja112@gmail.com
-            </a>
-          </div>
-          <div className="flex items-center space-x-2">
-            <FaLinkedin className="text-lg text-gray-400" />
-            <a 
-              href="https://www.linkedin.com/in/roop-teja-g-796013299/" 
-              className="text-gray-200 hover:text-blue-500 transition duration-300"
-              target="_blank" 
-              rel="noopener noreferrer"
-            >
-              Roop Teja G
-            </a>
-          </div>
-          <div className="flex items-center space-x-2">
-            <FaGithub className="text-lg text-gray-400" />
-            <a 
-              href="https://github.com/RoopTeja04" 
-              className="text-gray-200 hover:text-blue-500 transition duration-300"
-              target="_blank" 
-              rel="noopener noreferrer"
-            >
-              Roop Teja
-            </a>
-          </div>
+    <section className="section contact" id="contact">
+      <div className="wrap">
+        <h2 className="big">Have a project or role in mind?</h2>
+        <div className="mail-row">
+          <a className="mail" ref={mailRef} href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <button className="btn magnetic" type="button" ref={buttonRef} onClick={copy}>{copied ? 'Copied!' : 'Copy email'}</button>
         </div>
-      </motion.div>
-
-      <motion.div
-        variants={slideIn("right", "tween", 0.2, 1)}
-        className='xl:flex-1 xl:h-auto md:h-[550px] h-[250px]'
-      >
-        <EarthCanvas />
-      </motion.div>
-    </div>
+        <p className="copy-state" role="status" aria-live="polite">{message}</p>
+        <div className="socials">
+          <a href={PROFILE.linkedin} target="_blank" rel="noopener">LinkedIn <small>Roop Teja G</small></a>
+          <a href={PROFILE.github} target="_blank" rel="noopener">GitHub <small>Roop Teja</small></a>
+        </div>
+      </div>
+    </section>
   );
 };
 
-export default SectionWrapper(Contact, "contact");
+export default Contact;

@@ -12,7 +12,8 @@ I am a passionate frontend developer from India with experience in building dyna
 ## Technologies Used
 
 - **Frontend:** React.js
-- **Styling:** Tailwind CSS
+- **Styling:** Plain CSS
+- **3D:** three.js
 - **Build Tool:** Vite
 
 ## Features
