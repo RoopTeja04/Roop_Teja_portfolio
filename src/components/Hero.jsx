@@ -25,6 +25,7 @@ const Hero = ({ look }) => {
 
   useEffect(() => { waveRef.current?.apply(); }, [look]);
 
+  // Commint
   let n = 0;
   return (
     <section className="hero" id="hero" ref={heroRef}>
